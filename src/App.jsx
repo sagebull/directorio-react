@@ -2,9 +2,9 @@ import React, { useState } from "react";
 
 const people = [
   {
-    name: "Sofía Ramírez",
-    role: "Diseñadora de producto",
-    team: "Diseño",
+    name: "Sofia Ramirez",
+    role: "Disenadora de producto",
+    team: "Diseno",
     initials: "SR",
     color: "lilac",
     status: "Disponible",
@@ -12,14 +12,14 @@ const people = [
   {
     name: "Mateo Torres",
     role: "Ingeniero frontend",
-    team: "Ingeniería",
+    team: "Ingenieria",
     initials: "MT",
     color: "peach",
-    status: "En reunión",
+    status: "En reunion",
   },
   {
     name: "Valentina Cruz",
-    role: "Líder de contenido",
+    role: "Lider de contenido",
     team: "Marketing",
     initials: "VC",
     color: "mint",
@@ -28,7 +28,7 @@ const people = [
   {
     name: "Diego Morales",
     role: "Ingeniero backend",
-    team: "Ingeniería",
+    team: "Ingenieria",
     initials: "DM",
     color: "blue",
     status: "Disponible",
@@ -36,13 +36,13 @@ const people = [
   {
     name: "Camila Ortega",
     role: "Investigadora UX",
-    team: "Diseño",
+    team: "Diseno",
     initials: "CO",
     color: "yellow",
-    status: "En reunión",
+    status: "En reunion",
   },
   {
-    name: "Lucas Fernández",
+    name: "Lucas Fernandez",
     role: "Gerente de producto",
     team: "Producto",
     initials: "LF",
@@ -64,7 +64,7 @@ function PersonCard({ person }) {
           <span className="team-tag">{person.team}</span>
           <span className="status">
             <span
-              className={`status-dot ${person.status === "En reunión" ? "busy" : ""}`}
+              className={`status-dot ${person.status === "En reunion" ? "busy" : ""}`}
             />
             {person.status}
           </span>
@@ -73,7 +73,7 @@ function PersonCard({ person }) {
       <button
         className="more-button"
         type="button"
-        aria-label={`Más opciones para ${person.name}`}
+        aria-label={`Mas opciones para ${person.name}`}
       >
         ···
       </button>
@@ -92,7 +92,7 @@ function App() {
 
   return (
     <main className="page-shell">
-      <nav className="topbar" aria-label="Navegación principal">
+      <nav className="topbar" aria-label="Navegacion principal">
         <a className="brand" href="#" aria-label="Inicio, El equipo">
           <span className="brand-mark">e.</span>
           <span>el equipo</span>
@@ -155,7 +155,7 @@ function App() {
                   className="clear-search"
                   type="button"
                   onClick={() => setSearch("")}
-                  aria-label="Limpiar búsqueda"
+                  aria-label="Limpiar busqueda"
                 >
                   ×
                 </button>
@@ -174,7 +174,7 @@ function App() {
               <h3>No encontramos a nadie</h3>
               <p>Prueba con otro nombre, cargo o equipo.</p>
               <button type="button" onClick={() => setSearch("")}>
-                Limpiar búsqueda
+                Limpiar busqueda
               </button>
             </div>
           )}
