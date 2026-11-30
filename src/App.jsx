@@ -1,185 +1,190 @@
-import React, { useState } from "react";
+import { useMemo, useState } from 'react';
 
-const people = [
+const teammates = [
   {
-    name: "Sofia Ramirez",
-    role: "Disenadora de producto",
-    team: "Diseno",
-    initials: "SR",
-    color: "lilac",
-    status: "Disponible",
+    name: 'Sofía Ramírez',
+    role: 'Diseñadora de producto',
+    team: 'Diseño',
+    email: 'sofia.ramirez@equipo.dev',
+    initials: 'SR',
+    color: 'lavender',
+    status: 'Disponible',
   },
   {
-    name: "Mateo Torres",
-    role: "Ingeniero frontend",
-    team: "Ingenieria",
-    initials: "MT",
-    color: "peach",
-    status: "En reunion",
+    name: 'Mateo Torres',
+    role: 'Desarrollador frontend',
+    team: 'Ingeniería',
+    email: 'mateo.torres@equipo.dev',
+    initials: 'MT',
+    color: 'mint',
+    status: 'En una reunión',
   },
   {
-    name: "Valentina Cruz",
-    role: "Lider de contenido",
-    team: "Marketing",
-    initials: "VC",
-    color: "mint",
-    status: "Disponible",
+    name: 'Valentina Cruz',
+    role: 'Líder de producto',
+    team: 'Producto',
+    email: 'valentina.cruz@equipo.dev',
+    initials: 'VC',
+    color: 'peach',
+    status: 'Disponible',
   },
   {
-    name: "Diego Morales",
-    role: "Ingeniero backend",
-    team: "Ingenieria",
-    initials: "DM",
-    color: "blue",
-    status: "Disponible",
+    name: 'Diego Morales',
+    role: 'Desarrollador backend',
+    team: 'Ingeniería',
+    email: 'diego.morales@equipo.dev',
+    initials: 'DM',
+    color: 'sky',
+    status: 'Disponible',
   },
   {
-    name: "Camila Ortega",
-    role: "Investigadora UX",
-    team: "Diseno",
-    initials: "CO",
-    color: "yellow",
-    status: "En reunion",
+    name: 'Camila Herrera',
+    role: 'Investigadora UX',
+    team: 'Diseño',
+    email: 'camila.herrera@equipo.dev',
+    initials: 'CH',
+    color: 'rose',
+    status: 'En una reunión',
   },
   {
-    name: "Lucas Fernandez",
-    role: "Gerente de producto",
-    team: "Producto",
-    initials: "LF",
-    color: "rose",
-    status: "Disponible",
+    name: 'Andrés Vega',
+    role: 'Analista de datos',
+    team: 'Datos',
+    email: 'andres.vega@equipo.dev',
+    initials: 'AV',
+    color: 'butter',
+    status: 'Disponible',
   },
 ];
 
-function PersonCard({ person }) {
+function normalizeSearch(value) {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLocaleLowerCase('es');
+}
+
+function SearchIcon() {
   return (
-    <article className="person-card">
-      <div className={`avatar avatar-${person.color}`} aria-hidden="true">
-        {person.initials}
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      className="search-icon"
+    >
+      <circle cx="10.8" cy="10.8" r="6.8" />
+      <path d="m16 16 4.2 4.2" />
+    </svg>
+  );
+}
+
+function ContactCard({ teammate }) {
+  return (
+    <article className="contact-card">
+      <div className={`avatar avatar-${teammate.color}`} aria-hidden="true">
+        {teammate.initials}
       </div>
-      <div className="person-info">
-        <h3>{person.name}</h3>
-        <p>{person.role}</p>
-        <div className="person-meta">
-          <span className="team-tag">{person.team}</span>
-          <span className="status">
-            <span
-              className={`status-dot ${person.status === "En reunion" ? "busy" : ""}`}
-            />
-            {person.status}
+      <div className="contact-details">
+        <div className="contact-heading">
+          <div>
+            <h2>{teammate.name}</h2>
+            <p className="contact-role">{teammate.role}</p>
+          </div>
+          <span
+            className={`status ${teammate.status === 'Disponible' ? 'status-available' : ''}`}
+          >
+            <span className="status-dot" />
+            {teammate.status}
           </span>
         </div>
+        <div className="contact-footer">
+          <a href={`mailto:${teammate.email}`}>{teammate.email}</a>
+          <span className="team-tag">{teammate.team}</span>
+        </div>
       </div>
-      <button
-        className="more-button"
-        type="button"
-        aria-label={`Mas opciones para ${person.name}`}
-      >
-        ···
-      </button>
     </article>
   );
 }
 
 function App() {
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState('');
+  const filteredTeammates = useMemo(() => {
+    const query = normalizeSearch(search.trim());
+    if (!query) return teammates;
 
-  const filteredPeople = people.filter((person) =>
-    `${person.name} ${person.role} ${person.team}`
-      .toLocaleLowerCase("es")
-      .includes(search.trim().toLocaleLowerCase("es")),
-  );
+    return teammates.filter((teammate) =>
+      normalizeSearch([teammate.name, teammate.role, teammate.team].join(' ')).includes(
+        query,
+      ),
+    );
+  }, [search]);
 
   return (
     <main className="page-shell">
-      <nav className="topbar" aria-label="Navegacion principal">
-        <a className="brand" href="#" aria-label="Inicio, El equipo">
-          <span className="brand-mark">e.</span>
-          <span>el equipo</span>
+      <header className="topbar">
+        <a className="brand" href="#" aria-label="Directorio, inicio">
+          <span className="brand-mark" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <span />
+          </span>
+          <span>directorio<span className="brand-period">.</span></span>
         </a>
-        <div className="topbar-right">
-          <span className="workspace-label">ESTUDIO NORTE</span>
-          <div className="user-avatar" aria-label="Perfil de Alex">A</div>
-        </div>
-      </nav>
+        <span className="workspace-label">
+          <span className="workspace-dot" />
+          Equipo creativo
+        </span>
+      </header>
 
-      <section className="content">
-        <div className="heading-row">
-          <div>
-            <p className="eyebrow">PERSONAS & CULTURA</p>
-            <h1>Un gran equipo,<br />mejores ideas.</h1>
-            <p className="intro">
-              Conoce a las personas que hacen que las cosas sucedan.
-            </p>
-          </div>
-          <div className="team-count" aria-label={`${people.length} miembros`}>
-            <div className="mini-avatars" aria-hidden="true">
-              <span className="mini mini-one">S</span>
-              <span className="mini mini-two">M</span>
-              <span className="mini mini-three">V</span>
-            </div>
-            <span><strong>{people.length}</strong> personas</span>
-          </div>
+      <section className="directory" aria-labelledby="page-title">
+        <div className="intro">
+          <p className="eyebrow">PERSONAS Y EQUIPO</p>
+          <h1 id="page-title">Todas las conexiones,<br />en un solo lugar.</h1>
+          <p className="intro-copy">
+            Encuentra a la persona indicada y ponte en contacto.
+          </p>
         </div>
 
-        <div className="directory">
-          <div className="directory-header">
-            <div>
-              <h2>Directorio</h2>
-              <p>
-                {search
-                  ? `${filteredPeople.length} de ${people.length} personas`
-                  : "Todas las personas"}
-              </p>
-            </div>
-            <label className="search-box">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-              >
-                <circle cx="10.8" cy="10.8" r="6.8" />
-                <path d="m16 16 4.2 4.2" />
-              </svg>
-              <input
-                type="search"
-                placeholder="Buscar por nombre o equipo..."
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                aria-label="Buscar personas por nombre, cargo o equipo"
-              />
-              {search && (
-                <button
-                  className="clear-search"
-                  type="button"
-                  onClick={() => setSearch("")}
-                  aria-label="Limpiar busqueda"
-                >
-                  ×
-                </button>
-              )}
-            </label>
-          </div>
+        <div className="directory-toolbar">
+          <label className="search-field">
+            <SearchIcon />
+            <span className="visually-hidden">Buscar por nombre, rol o equipo</span>
+            <input
+              type="search"
+              placeholder="Buscar por nombre, rol o equipo..."
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+            <kbd>/</kbd>
+          </label>
+          <p className="result-count" aria-live="polite">
+            <strong>{filteredTeammates.length}</strong>{' '}
+            {filteredTeammates.length === 1 ? 'persona' : 'personas'}
+          </p>
+        </div>
 
-          <div className="people-grid" aria-live="polite">
-            {filteredPeople.map((person) => (
-              <PersonCard key={person.name} person={person} />
+        {filteredTeammates.length > 0 ? (
+          <div className="contact-list">
+            {filteredTeammates.map((teammate) => (
+              <ContactCard key={teammate.email} teammate={teammate} />
             ))}
           </div>
-          {filteredPeople.length === 0 && (
-            <div className="empty-state">
-              <span className="empty-icon">⌕</span>
-              <h3>No encontramos a nadie</h3>
-              <p>Prueba con otro nombre, cargo o equipo.</p>
-              <button type="button" onClick={() => setSearch("")}>
-                Limpiar busqueda
-              </button>
-            </div>
-          )}
-        </div>
-        <footer>Hecho para trabajar mejor, juntos <span>✳</span></footer>
+        ) : (
+          <div className="empty-state" role="status">
+            <span className="empty-icon" aria-hidden="true">⌕</span>
+            <h2>No encontramos resultados</h2>
+            <p>Prueba con otro nombre, rol o equipo.</p>
+            <button type="button" onClick={() => setSearch('')}>
+              Limpiar búsqueda
+            </button>
+          </div>
+        )}
+
+        <footer className="directory-footer">
+          <span>Un equipo, muchas ideas.</span>
+          <span>Directorio interno <span aria-hidden="true">·</span> 2026</span>
+        </footer>
       </section>
     </main>
   );
